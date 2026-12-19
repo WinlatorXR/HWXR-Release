@@ -60,7 +60,8 @@ Then do these steps:
 # Final step: Shortcut configuration and running
 * Right-click and **Create Shortcut** to your Halo.exe file if it doesn't already exist
 * Exit the container and go to the **Shortcuts** section of WinlatorXR
-* Edit the shortcut to a **Custom** resolution of **1400x1400** (**2800x1400** for SBS 3D). Not larger: at 1800x1800 Halo stays on its loading screen
+* Edit the shortcut to a **Custom** resolution of **1400x1400** (**2800x1400** for SBS 3D)
+* Tick **VR game (XrAPI title)**: without it the headset can stay black while the game plays
 * In ARM (Proton 11) containers, set **DirectX 1–7 Emulation** to **Dd7To9**: with D7VK, Halo stops at start-up with "Cannot allocate required memory"
 * Run the Halo EXE shortcut directly from this screen
 
@@ -92,7 +93,7 @@ In the VR subfolder of your Halo CE install will be the **HWXR_ConfEdit.exe** to
 
 # Known Bugs
 
-* Halo stays on its loading screen with the intro music repeating if the screen size is larger than 1400x1400 (1800x1800, for example): use exactly 1400x1400, or 2800x1400 for SBS 3D
+* With the V1.5 d3d9.dll Halo could stay on its loading screen with the intro music repeating: its start-up message to WinlatorXR was sent once and could be missed. V1.6 sends it again until WinlatorXR answers
 * Slight camera glitching when getting in and out of the vehicles
 * No virtual crouch impact on camera (clicking the button will still let you pass through barriers)
 * Loading a checkpoint while in a vehicle can be glitchy, exit and re-enter the vehicle

@@ -72,6 +72,7 @@ Recommended Winlator Halo shortcut configuration:
 - Custom size 1400x1400 (or 2800x1400 for SBS 3D)
 - ARM (Proton 11) containers: set "DirectX 1–7 Emulation" to Dd7To9 (Halo cannot start with D7VK)
 - x86 containers: set the Box64 preset in the Advanced section to "Performance"
+- Tick "VR game (XrAPI title)": without it the headset can stay black while the game plays
 
-If Halo stays on its loading screen with the intro music repeating, check the screen size:
-it must be 1400x1400 (or 2800x1400 for SBS 3D). At 1800x1800 Halo never gets past that screen
+If Halo stays on its loading screen with the intro music repeating, the Halo folder has the
+V1.5 d3d9.dll, which could miss WinlatorXR's start-up: install again with this HWXR_Setup.exe
