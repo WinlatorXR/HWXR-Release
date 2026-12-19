@@ -1,0 +1,6 @@
+bin/
+obj/
+*.resources
+*.zip
+*.exe
+ICSharpCode.SharpZipLib.dll

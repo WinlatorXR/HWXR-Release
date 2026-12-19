@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HWXR_Setup</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tools/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="HaloCE_WXR_Setup.Resources.halo.exe" />
+    <None Remove="HaloCE_WXR_Setup.Resources.VRModRetail.zip" />
+    <None Remove="HaloCE_WXR_Setup.Resources.VRModTrial.zip" />
+    <None Remove="HaloCE_WXR_Setup.Resources.WinlatorRequired.zip" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Form1.resources" LogicalName="HaloCE_WXR_Setup.Form1.resources" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Properties.Resources.resources" LogicalName="HaloCE_WXR_Setup.Properties.Resources.resources" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Resources.halo.exe" LogicalName="HaloCE_WXR_Setup.Resources.halo.exe" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Resources.VRModRetail.zip" LogicalName="HaloCE_WXR_Setup.Resources.VRModRetail.zip" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Resources.VRModTrial.zip" LogicalName="HaloCE_WXR_Setup.Resources.VRModTrial.zip" />
+    <EmbeddedResource Include="HaloCE_WXR_Setup.Resources.WinlatorRequired.zip" LogicalName="HaloCE_WXR_Setup.Resources.WinlatorRequired.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>ICSharpCode.SharpZipLib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

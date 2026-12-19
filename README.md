@@ -35,7 +35,9 @@ WinlatorXR can be installed from its [SideQuestVR page](https://sidequestvr.com/
 
 # Option 1: HWXR Setup EXE
 
-This is the recommended way to install HWXR and is designed to run directly inside WinlatorXR (once you have installed **Wine Mono Installer** from the **System Tools** menu), extract the installer to your **Downloads** folder on your Quest
+This is the recommended way to install HWXR and is designed to run directly inside WinlatorXR, in ARM (Proton 11) and x86 containers alike. Extract the installer to your **Downloads** folder on your headset
+
+WinlatorXR installs Wine Mono when a container first starts. Only if HWXR_Setup.exe does not open, run **Wine Mono Installer** from the **System Tools** menu, then try again
 
 Install Halo CE Retail edition inside of your container, then run HWXR_Setup.exe
 
@@ -43,21 +45,23 @@ Install Halo CE Retail edition inside of your container, then run HWXR_Setup.exe
 
 This ZIP file can be extracted over top of a working Halo CE Retail install with the 1.0.10 patch for PC (not Custom Edition), I recommend using [7-Zip](https://www.7-zip.org/download.html) directly inside your container to do this, or installing Halo CE Retail to your **Downloads** folder and extracting the ZIP over that
 
-In addition to the **Wine Mono Installer** in the **System Tools** menu required for Option 1, do these steps:
+Then do these steps:
 
-* **Copy these DLLs** from a Windows PC to C:/Windows/System32 and C:/Windows/SysWow64 directories in your container:
+* **x86 containers only: copy these DLLs** from a Windows PC to C:/Windows/System32 and C:/Windows/SysWow64 directories in your container:
 *  ---> vcruntime140.dll
 *  ---> msvcp140.dll
 *  ---> webservices.dll
 *  ---> ws2_32.dll
 *  ---> ws2help.dll
+* **ARM (Proton 11) containers: do not copy them.** Wine's own ARM builds must stay in place
 * **Install** the [Visual C++ All-In-One Installer](https://github.com/abbodi1406/vcredist) on your container
 * **Install** the [OpenAL Installer](https://www.openal.org/downloads/) on your container
 
 # Final step: Shortcut configuration and running
 * Right-click and **Create Shortcut** to your Halo.exe file if it doesn't already exist
 * Exit the container and go to the **Shortcuts** section of WinlatorXR
-* Edit the shortcut to a **Custom** resolution of **1400x1400**
+* Edit the shortcut to a **Custom** resolution of **1400x1400** (**2800x1400** for SBS 3D)
+* In ARM (Proton 11) containers, set **DirectX 1–7 Emulation** to **Dd7To9**: with D7VK, Halo stops at start-up with "Cannot allocate required memory"
 * Run the Halo EXE shortcut directly from this screen
 
 # WinlatorXR Controls:
@@ -88,6 +92,7 @@ In the VR subfolder of your Halo CE install will be the **HWXR_ConfEdit.exe** to
 
 # Known Bugs
 
+* ARM (Proton 11) containers need V1.6 or newer: with the V1.5 d3d9.dll Halo stays on its loading screen with the intro sound repeating
 * Slight camera glitching when getting in and out of the vehicles
 * No virtual crouch impact on camera (clicking the button will still let you pass through barriers)
 * Loading a checkpoint while in a vehicle can be glitchy, exit and re-enter the vehicle
