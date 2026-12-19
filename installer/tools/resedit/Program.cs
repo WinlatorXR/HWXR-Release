@@ -35,7 +35,7 @@ static class Program
                 foreach (DictionaryEntry d in rr)
                 {
                     var name = (string)d.Key;
-                    if (repl.ContainsKey(name)) { rw.AddResource(name, File.ReadAllBytes((string)repl[name])); Console.WriteLine("replaced " + name); }
+                    if (repl.ContainsKey(name)) { var file = (string)repl[name]; if (file.EndsWith(".png")) rw.AddResource(name, new Bitmap(file)); else rw.AddResource(name, File.ReadAllBytes(file)); Console.WriteLine("replaced " + name); }
                     else if (d.Value is byte[] || d.Value is string) rw.AddResource(name, d.Value);
                     else { rr.GetResourceData(name, out var type, out var data); rw.AddResourceData(name, type, data); }
                 }

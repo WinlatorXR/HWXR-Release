@@ -73,5 +73,5 @@ Recommended Winlator Halo shortcut configuration:
 - ARM (Proton 11) containers: set "DirectX 1–7 Emulation" to Dd7To9 (Halo cannot start with D7VK)
 - x86 containers: set the Box64 preset in the Advanced section to "Performance"
 
-If Halo stays on its loading screen with the intro sound repeating in an ARM container,
-the Halo folder has an older d3d9.dll: install again with this version of HWXR_Setup.exe
+If Halo stays on its loading screen with the intro music repeating, check the screen size:
+it must be 1400x1400 (or 2800x1400 for SBS 3D). At 1800x1800 Halo never gets past that screen

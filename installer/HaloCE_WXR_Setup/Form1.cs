@@ -1588,7 +1588,7 @@ public class Form1 : Form
 		this.label46.Name = "label46";
 		this.label46.Size = new System.Drawing.Size(279, 300);
 		this.label46.TabIndex = 24;
-		this.label46.Text = "See The Included Image \"WinlatorXRShortcutSetup.png\" For The Halo Shortcut Settings In WinlatorXR\r\n\r\nIf The Shortcut Doesnt Exist, Right-Click Halo.exe And Click \"Create Shortcut\"\r\n\r\n1400x1400 For Mono And AER, 2800x1400 For SBS 3D\r\n\r\nARM (Proton 11) Containers: Set \"DirectX 1\u20137 Emulation\" To Dd7To9";
+		this.label46.Text = "See The Included Image \"WinlatorXRShortcutSetup.png\" For The Halo Shortcut Settings In WinlatorXR\r\n\r\nIf The Shortcut Doesnt Exist, Right-Click Halo.exe And Click \"Create Shortcut\"\r\n\r\nScreen Size: Custom 1400x1400 (Not Larger: At 1800x1800 Halo Stays On Its Loading Screen)\r\n\r\n2800x1400 For SBS 3D";
 		this.btnContinueShortcut.Enabled = false;
 		this.btnContinueShortcut.Font = new System.Drawing.Font("Segoe UI", 14f, System.Drawing.FontStyle.Bold);
 		this.btnContinueShortcut.Location = new System.Drawing.Point(839, 457);

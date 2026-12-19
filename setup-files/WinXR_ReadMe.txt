@@ -38,7 +38,7 @@ ARM (Proton 11) containers: do NOT copy these, Wine's own ARM builds must stay i
 3.) Copy the contents of "VR/SaveFile" to "My Documents"
 
 4.) Create a shortcut to the game and edit the settings of that, use the shortcut to launch the game (see WinXR_ShortcutSetup.png)
-Screen size: Custom 1400x1400 (2800x1400 for SBS 3D)
+Screen size: Custom 1400x1400 (2800x1400 for SBS 3D). Not larger: at 1800x1800 Halo stays on its loading screen with the music repeating
 ARM (Proton 11) containers: set "DirectX 1–7 Emulation" to Dd7To9, Halo cannot start with D7VK
 
 5.) Enjoy! See the controls image for input (WinXR_Controls.png)
