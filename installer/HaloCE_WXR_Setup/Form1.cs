@@ -488,8 +488,11 @@ public class Form1 : Form
 				if (text5 != "" && Directory.Exists(haloDir) && File.Exists(Path.Combine(haloDir, text4.Replace("ce", "alo"))))
 				{
 					File.Copy(Path.Combine(haloDir, text4.Replace("ce", "alo")), Path.Combine(Application.StartupPath, "h_e.bak"), overwrite: true);
-					File.Delete(Path.Combine(haloDir, text4.Replace("ce", "alo")));
-					File.Move(text5, Path.Combine(haloDir, text4.Replace("ce", "alo")));
+					if (!ReplaceHaloExe(Path.Combine(haloDir, text4.Replace("ce", "alo")), text5))
+					{
+						CrashOut();
+						return;
+					}
 				}
 				else if (text5 == "")
 				{
@@ -718,6 +721,36 @@ public class Form1 : Form
 		catch
 		{
 			return false;
+		}
+	}
+
+	//Wine can refuse the delete for a moment (access denied) while another program still has halo.exe open,
+	//so keep trying, then ask, instead of crashing the installer
+	private bool ReplaceHaloExe(string target, string source)
+	{
+		while (true)
+		{
+			for (int i = 0; i < 30; i++)
+			{
+				try
+				{
+					if (File.Exists(target))
+					{
+						File.SetAttributes(target, FileAttributes.Normal);
+						File.Delete(target);
+					}
+					File.Move(source, target);
+					return true;
+				}
+				catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+				{
+					Thread.Sleep(500);
+				}
+			}
+			if (MessageBox.Show(this, "Halo.exe Could Not Be Replaced, It May Still Be In Use.\n\nClose Any Halo Or Patcher Windows And Press Retry.", "HWXR Setup", MessageBoxButtons.RetryCancel, MessageBoxIcon.Exclamation) != DialogResult.Retry)
+			{
+				return false;
+			}
 		}
 	}
 
