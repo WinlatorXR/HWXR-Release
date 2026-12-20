@@ -724,10 +724,22 @@ public class Form1 : Form
 		}
 	}
 
-	//Wine can refuse the delete for a moment (access denied) while another program still has halo.exe open,
+	//Wine refuses the delete (access denied) while halo.exe runs or another program still has it open,
 	//so keep trying, then ask, instead of crashing the installer
 	private bool ReplaceHaloExe(string target, string source)
 	{
+		//The trial installer can start Halo when it finishes, with no window to close, and Wine keeps a running exe from being deleted
+		foreach (Process process in Process.GetProcessesByName("halo"))
+		{
+			try
+			{
+				process.Kill();
+				process.WaitForExit(5000);
+			}
+			catch (Exception)
+			{
+			}
+		}
 		while (true)
 		{
 			for (int i = 0; i < 30; i++)
